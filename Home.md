@@ -101,7 +101,7 @@ Modern applications require numerous secrets (API keys, database passwords, cert
    - Health checks and monitoring endpoints
    - Security scanning in CI/CD
 
-8. **Planned Features** ⏳
+8. **Planned Features** 
    - Secret expiration and automatic cleanup
    - Scheduled secret rotation
    - Secret sharing between users/teams
@@ -113,7 +113,7 @@ Modern applications require numerous secrets (API keys, database passwords, cert
 
 ---
 
-## 🔧 How It Works
+## How It Works
 
 ### System Architecture
 
@@ -222,7 +222,7 @@ Handles all audit logging and compliance:
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
 ### Microservices Design
 
@@ -261,7 +261,7 @@ The system follows **microservices architecture** principles:
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Core Technologies
 
@@ -468,15 +468,15 @@ See [README.md](../README.md) for a concise feature list, or continue reading fo
 
 ### **Planned Features** (Not Yet Implemented)
 
-- ⏳ **Secret Expiration** - Automatic expiration and cleanup
-- ⏳ **Automatic Rotation** - Scheduled secret rotation policies
-- ⏳ **Secret Sharing** - Share secrets between users/teams
-- ⏳ **Tagging & Search** - Organize and find secrets easily
-- ⏳ **Vault/KMS Integration** - Enterprise-grade key management (alternative to AES)
-- ⏳ **Token Blacklisting** - Revoke tokens instantly (Redis-based)
-- ⏳ **Rate Limiting** - Prevent brute force attacks
-- ⏳ **Advanced Monitoring** - Prometheus, Grafana, OpenTelemetry dashboards
-- ⏳ **Bulk Operations** - Batch create/update/delete secrets
+- **Secret Expiration** - Automatic expiration and cleanup
+- **Automatic Rotation** - Scheduled secret rotation policies
+- **Secret Sharing** - Share secrets between users/teams
+- **Tagging & Search** - Organize and find secrets easily
+- **Vault/KMS Integration** - Enterprise-grade key management (alternative to AES)
+- **Token Blacklisting** - Revoke tokens instantly (Redis-based)
+- **Rate Limiting** - Prevent brute force attacks
+- **Advanced Monitoring** - Prometheus, Grafana, OpenTelemetry dashboards
+- **Bulk Operations** - Batch create/update/delete secrets
 
 ---
 
