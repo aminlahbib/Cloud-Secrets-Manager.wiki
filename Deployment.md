@@ -41,6 +41,11 @@ This page tracks the current deployment workflow for Cloud Secrets Manager, incl
    kubectl logs <pod> -n cloud-secrets-manager          # Spring Boot / DB schema issues
    ```
 
+5. **Stop everything**
+   ```bash
+   kubectl delete -n cloud-secrets-manager -f "/Users/amine/Developer/Cloud Secrets Manager project/infrastructure/kubernetes/k8s/"
+   ```
+
 ---
 
 ## Artifact Registry Snapshot (Nov 21, 2025)
@@ -86,16 +91,6 @@ This page tracks the current deployment workflow for Cloud Secrets Manager, incl
 
 ---
 
-## Troubleshooting Matrix
-
-| Symptom | Likely Cause | Fix |
-|---------|--------------|-----|
-| `ImagePullBackOff` + `Unauthenticated` | Missing/expired `artifact-registry-secret` | Recreate secret using fresh JSON key |
-| `FailedMount csm-google-service-account` | Secret not created after namespace reset | `kubectl create secret generic csm-google-service-account --from-file=...` |
-| `Schema-validation: missing table ...` | Databases empty after PVC recreation | Set `SPRING_JPA_HIBERNATE_DDL_AUTO=update` (already in manifests) and redeploy |
-| `Encryption key must be exactly 32 bytes` | `AES_KEY` value incorrect | Update `k8s-secrets.yaml` and reapply |
-
----
 
 ## CI/CD Notes
 
