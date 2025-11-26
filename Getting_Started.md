@@ -61,7 +61,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 1. **Build the services**:
    ```bash
-   cd secret-service
+   cd apps/backend/secret-service
    ./mvnw clean install
    
    cd ../audit-service
@@ -86,11 +86,11 @@ export PATH=$JAVA_HOME/bin:$PATH
 4. **Run services**:
    ```bash
    # Terminal 1: Secret Service
-   cd secret-service
+   cd apps/backend/secret-service
    ./mvnw spring-boot:run
    
    # Terminal 2: Audit Service
-   cd audit-service
+   cd apps/backend/audit-service
    ./mvnw spring-boot:run
    ```
 

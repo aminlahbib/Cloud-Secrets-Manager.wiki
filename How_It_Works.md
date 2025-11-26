@@ -1,5 +1,26 @@
 # How It Works
 
+## User Flows
+
+### 1. User Signup Flow
+1. **Sign up**: User authenticates via Firebase.
+2. **Auto-Setup**: System creates a user record and a default "My Workflow".
+3. **Invitation Check**: System checks for pending email invitations.
+4. **Auto-Accept**: If invitations exist, user is added to those projects automatically.
+
+### 2. Project Invitation Flow
+1. **Invite**: Owner/Admin invites a user by email.
+2. **Check**:
+   - **Existing User**: Added immediately to the project.
+   - **New User**: "Pending Invitation" created. Email sent with token.
+3. **Accept**: When the new user signs up, the invitation is accepted.
+
+### 3. Leaving a Project
+- **Member/Viewer**: Can leave anytime.
+- **Owner**:
+  - If other owners exist: Can leave.
+  - If sole owner: **Must transfer ownership** before leaving.
+
 ## System Architecture
 
 The system is built as **two microservices** that work together:

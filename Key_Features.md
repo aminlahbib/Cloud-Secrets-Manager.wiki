@@ -1,6 +1,6 @@
 # Key Features
 
-See [README.md](../README.md) for a concise feature list, or continue reading for detailed feature documentation.
+See [README.md](../Cloud%20Secrets%20Manager/README.md) for a concise feature list, or continue reading for detailed feature documentation.
 
 ## Authentication & Authorization
 
@@ -16,18 +16,24 @@ See [README.md](../README.md) for a concise feature list, or continue reading fo
   - Token rotation on refresh
   - Stateless authentication
 
-- **JWT Refresh Tokens** - Long-lived token refresh mechanism
-  - `POST /api/auth/refresh` endpoint
-  - Automatic token rotation
-  - Secure token storage
-  - Expiration management
+- **Resource-Scoped RBAC** - Fine-grained permissions per project
+  - **Roles**: Owner, Admin, Member, Viewer
+  - **Scope**: Permissions apply only to the specific project
+  - **No Global Admins**: Access is determined by project membership
+  - **Least Privilege**: Users only see what they are invited to
 
-- **Enhanced RBAC** - Role-based access control with fine-grained permissions
-  - **Roles**: USER, ADMIN
-  - **Permissions**: READ, WRITE, DELETE, SHARE, ROTATE
-  - Permission-based access control
-  - Admin bypass for all operations
-  - Custom claims in Google Identity Platform
+## Organization & Collaboration
+
+- **Personal Workflows** - Organize projects your way
+  - Create custom workflows (folders) like "Work", "Personal"
+  - Private to each user
+  - Does not affect how others see the project
+
+- **Project-Based Collaboration** - Share secrets securely
+  - Invite users to projects via email
+  - Assign roles (Owner, Admin, Member, Viewer)
+  - Revoke access instantly
+  - Transfer ownership capabilities
 
 ## Secret Management
 

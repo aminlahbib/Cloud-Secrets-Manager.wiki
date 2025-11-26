@@ -16,7 +16,7 @@ This wiki now splits the original mega-page into focused documents so each topic
 - [Testing](Testing.md) — how to run suites plus coverage goals.
 - [Documentation](Documentation.md) — links to the rest of the docs tree and API references.
 
-> Looking for a single-page overview? Start with [Project Overview](Project_Overview.md) and continue through the list above, or head back to the repository [README.md](../README.md) for the condensed version.
+> Looking for a single-page overview? Start with [Project Overview](Project_Overview.md) and continue through the list above, or head back to the repository [README.md](../Cloud%20Secrets%20Manager/README.md) for the condensed version.
 
 **Last Updated:** November 21, 2025
 

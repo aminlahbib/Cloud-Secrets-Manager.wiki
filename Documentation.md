@@ -1,16 +1,16 @@
 # Documentation
 
-Comprehensive documentation is available in the [`docs/`](README.md) directory.
+Comprehensive documentation is available in the [`docs/`](../Cloud%20Secrets%20Manager/docs/README.md) directory.
 
-See [docs/README.md](README.md) for the complete documentation index.
+See [docs/README.md](../Cloud%20Secrets%20Manager/docs/README.md) for the complete documentation index.
 
 ## Quick Links
 
-- **[Setup Guide](deployment/secrets-manager-setup.md)** - Complete setup instructions
-- **[Dockerization Guide](deployment/dockerization-guide.md)** - Docker and Docker Compose setup
-- **[Kubernetes & Helm Guide](deployment/kubernetes-helm-guide.md)** - K8s deployment guide
-- **[Production Plan](planning/a-plus-production-plan.md)** - Production-ready features roadmap
-- **[Artifact Registry Setup](../docs/current/ARTIFACT_REGISTRY_SETUP.md)** - Build, push, and verify Google Artifact Registry images
+- **[Setup Guide](../Cloud%20Secrets%20Manager/docs/deployment/LOCAL_DEVELOPMENT_GUIDE.md)** - Complete setup instructions
+- **[Dockerization Guide](../Cloud%20Secrets%20Manager/docs/completed/dockerization-guide.md)** - Docker and Docker Compose setup
+- **[Kubernetes & Helm Guide](../Cloud%20Secrets%20Manager/docs/completed/kubernetes-helm-guide.md)** - K8s deployment guide
+- **[Production Plan](../Cloud%20Secrets%20Manager/docs/planning/README.md)** - Production-ready features roadmap
+- **[Artifact Registry Setup](../Cloud%20Secrets%20Manager/docs/current/README.md)** - Build, push, and verify Google Artifact Registry images
 
 ## API Documentation
 

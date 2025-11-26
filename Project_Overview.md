@@ -4,7 +4,8 @@
 
 - **Centralized Secret Storage**: Single source of truth for all secrets
 - **Encryption at Rest**: All secrets are encrypted before storage
-- **Access Control**: Role-based access control (RBAC) with fine-grained permissions
+- **Resource-Scoped RBAC**: Permissions managed at the Project level
+- **Personal Workflows**: Organize projects into private folders
 - **Audit Trail**: Complete logging of all secret operations for compliance
 - **Versioning & Rollback**: Track secret changes and revert when needed
 - **Automatic Rotation**: Scheduled secret rotation policies
