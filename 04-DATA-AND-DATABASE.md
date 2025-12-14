@@ -141,28 +141,253 @@ Each secret maintains a version history. The current value is also stored on the
 | Secret key unique per project | Allow same key in different projects |
 | One project membership per user-project pair | Prevent duplicate memberships |
 
----
+## Data Flow
 
-## Indexing Strategy
+Understanding how data flows through the Cloud Secrets Manager system.
 
-**Primary indexes** exist on all primary keys and foreign keys.
+### Request Flow Overview
 
-**Additional indexes for common queries:**
-- Users by Firebase UID and email (login lookup)
-- Projects by creator and archive status
-- Secrets by project and expiration date
-- Audit logs by project, user, and timestamp (descending)
+Requests flow through the system in the following pattern:
 
----
+1. **Client Request** → Frontend
+2. **Frontend** → API Gateway (JWT validation)
+3. **API Gateway** → Service
+4. **Service** → Database/External Services
+5. **Service** → Pub/Sub (events)
+6. **Pub/Sub** → Other Services (async)
+7. **Service** → Frontend (response)
+8. **SSE** → Frontend (real-time updates)
 
-## Data Retention
+### Creating a Secret
 
-| Data Type | Retention |
-|-----------|-----------|
-| Active data | Indefinite |
-| Archived projects | 30 days before permanent deletion |
-| Audit logs | 1 year (configurable) |
-| Secret versions | Indefinite |
+Complete flow for creating a new secret:
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant UI as React UI
+    participant SecretSvc as Secret Service
+    participant Encrypt as Encryption Service
+    participant DB as PostgreSQL
+    participant PubSub as Google Pub/Sub
+    participant AuditSvc as Audit Service
+    participant NotifSvc as Notification Service
+    participant Redis as Redis Cache
+    
+    User->>UI: Create secret form
+    UI->>UI: Validate input
+    UI->>SecretSvc: POST /api/secrets<br/>(JWT token)
+    SecretSvc->>SecretSvc: Validate JWT
+    SecretSvc->>SecretSvc: Check permissions
+    SecretSvc->>Encrypt: Encrypt secret<br/>(AES-256-GCM)
+    Encrypt-->>SecretSvc: Encrypted value
+    SecretSvc->>DB: INSERT secret
+    DB-->>SecretSvc: Secret saved
+    SecretSvc->>PubSub: Publish SECRET_CREATED event
+    SecretSvc->>Redis: Cache secret metadata
+    SecretSvc-->>UI: 201 Created
+    UI-->>User: Success message
+    
+    PubSub->>AuditSvc: SECRET_CREATED event
+    AuditSvc->>DB: INSERT audit log
+    AuditSvc->>AuditSvc: Update analytics
+    
+    PubSub->>NotifSvc: SECRET_CREATED event
+    NotifSvc->>DB: INSERT notification
+    NotifSvc->>NotifSvc: Check user preferences
+    NotifSvc->>NotifSvc: Send email (if enabled)
+    NotifSvc->>UI: SSE notification
+    UI-->>User: Real-time notification
+```
+
+### Reading a Secret
+
+Flow for retrieving and decrypting a secret:
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant UI as React UI
+    participant SecretSvc as Secret Service
+    participant Redis as Redis Cache
+    participant DB as PostgreSQL
+    participant Encrypt as Encryption Service
+    
+    User->>UI: Click "View Secret"
+    UI->>SecretSvc: GET /api/secrets/{id}<br/>(JWT token)
+    SecretSvc->>SecretSvc: Validate JWT
+    SecretSvc->>SecretSvc: Check permissions
+    SecretSvc->>Redis: Check cache
+    alt Cache Hit
+        Redis-->>SecretSvc: Cached metadata
+    else Cache Miss
+        SecretSvc->>DB: SELECT secret
+        DB-->>SecretSvc: Encrypted secret
+        SecretSvc->>Redis: Cache metadata
+    end
+    SecretSvc->>Encrypt: Decrypt secret
+    Encrypt-->>SecretSvc: Decrypted value
+    SecretSvc->>DB: INSERT audit log (access)
+    SecretSvc->>PubSub: Publish SECRET_ACCESSED event
+    SecretSvc-->>UI: Secret data
+    UI-->>User: Display secret
+```
+
+### Authentication Flow
+
+User authentication process:
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant UI as React UI
+    participant Firebase as Firebase Auth
+    participant SecretSvc as Secret Service
+    participant DB as PostgreSQL
+    participant Redis as Redis Cache
+    
+    User->>UI: Click "Sign in with Google"
+    UI->>Firebase: OAuth flow
+    Firebase-->>UI: ID token
+    UI->>SecretSvc: POST /api/auth/login<br/>(ID token)
+    SecretSvc->>Firebase: Verify ID token
+    Firebase-->>SecretSvc: User info
+    SecretSvc->>DB: Find or create user
+    SecretSvc->>SecretSvc: Generate JWT
+    SecretSvc->>Redis: Store refresh token
+    SecretSvc-->>UI: Access token + Refresh token
+    UI->>UI: Store tokens
+    UI-->>User: Redirect to dashboard
+```
+
+### Event Processing Flow
+
+How events flow through the system:
+
+```mermaid
+graph LR
+    subgraph Producer["Event Producer"]
+        SecretSvc[Secret Service]
+    end
+    
+    subgraph Bus["Event Bus"]
+        Topic[Pub/Sub Topic<br/>notifications-events]
+        Sub1[Subscription 1<br/>audit-service]
+        Sub2[Subscription 2<br/>notification-service]
+    end
+    
+    subgraph Consumers["Event Consumers"]
+        AuditSvc[Audit Service]
+        NotifSvc[Notification Service]
+    end
+    
+    SecretSvc -->|Publish| Topic
+    Topic -->|Deliver| Sub1
+    Topic -->|Deliver| Sub2
+    Sub1 -->|Consume| AuditSvc
+    Sub2 -->|Consume| NotifSvc
+```
+
+### Real-Time Notification Flow
+
+Server-Sent Events (SSE) for real-time updates:
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant UI as React UI
+    participant NotifSvc as Notification Service
+    participant SSE as SSE Service
+    participant PubSub as Google Pub/Sub
+    
+    User->>UI: Open notifications page
+    UI->>NotifSvc: GET /api/notifications/stream<br/>(JWT token)
+    NotifSvc->>SSE: Create SSE connection
+    SSE-->>UI: SSE connection established
+    
+    PubSub->>NotifSvc: New notification event
+    NotifSvc->>NotifSvc: Process notification
+    NotifSvc->>SSE: Send notification
+    SSE-->>UI: SSE event: notification
+    UI->>UI: Update UI
+    UI-->>User: Show notification
+```
+
+### Error Handling Flow
+
+How errors are handled:
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant UI as React UI
+    participant Service as Backend Service
+    participant Handler as Exception Handler
+    participant Logger as Logger
+    
+    User->>UI: Make request
+    UI->>Service: API call
+    Service->>Service: Process request
+    alt Error Occurs
+        Service->>Handler: Throw exception
+        Handler->>Logger: Log error
+        Handler->>Handler: Format error response
+        Handler-->>UI: Error response (4xx/5xx)
+        UI->>UI: Handle error
+        UI-->>User: Show error message
+    else Success
+        Service-->>UI: Success response
+        UI-->>User: Show success
+    end
+```
+
+### Database Transaction Flow
+
+Transaction management for critical operations:
+
+```mermaid
+sequenceDiagram
+    participant Service as Service
+    participant TX as Transaction Manager
+    participant DB as Database
+    
+    Service->>TX: Begin transaction
+    TX->>DB: BEGIN
+    Service->>DB: INSERT/UPDATE
+    Service->>DB: INSERT/UPDATE
+    alt All Operations Success
+        Service->>TX: Commit
+        TX->>DB: COMMIT
+        DB-->>TX: Committed
+        TX-->>Service: Success
+    else Error Occurs
+        Service->>TX: Rollback
+        TX->>DB: ROLLBACK
+        DB-->>TX: Rolled back
+        TX-->>Service: Error
+    end
+```
+
+### Caching Flow
+
+How caching works:
+
+```mermaid
+sequenceDiagram
+    participant Service as Service
+    participant Redis as Redis Cache
+    participant DB as Database
+    
+    Service->>Redis: GET key
+    alt Cache Hit
+        Redis-->>Service: Cached value
+    else Cache Miss
+        Service->>DB: Query database
+        DB-->>Service: Data
+        Service->>Redis: SET key (TTL)
+        Service->>Service: Return data
+    end
+```
 
 ---
 

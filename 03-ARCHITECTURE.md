@@ -158,23 +158,144 @@ graph TB
 
 ### Authentication Flow
 
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant UI as Frontend
+    participant Firebase as Firebase Auth
+    participant SecretSvc as Secret Service
+    participant DB as Database
+    participant Redis as Redis
+    
+    User->>UI: Sign in
+    UI->>Firebase: OAuth flow
+    Firebase-->>UI: ID token
+    UI->>SecretSvc: POST /api/auth/login<br/>(ID token)
+    SecretSvc->>Firebase: Verify ID token
+    Firebase-->>SecretSvc: User verified
+    SecretSvc->>DB: Find/create user
+    SecretSvc->>SecretSvc: Generate JWT
+    SecretSvc->>Redis: Store refresh token
+    SecretSvc-->>UI: Access + Refresh tokens
+    UI->>UI: Store tokens securely
+```
+
 1. User authenticates via Firebase (Google OAuth)
 2. Frontend receives Firebase ID token
 3. Backend validates token with Firebase Admin SDK
 4. Backend issues short-lived access token (15 minutes)
 5. Refresh tokens extend sessions without re-authentication
-
+---
 ### Authorization Model
 
 - **Platform Roles** — USER or PLATFORM_ADMIN (system-wide)
 - **Project Roles** — OWNER, ADMIN, MEMBER, VIEWER (per-project)
 - **Custom Claims** — Stored in Firebase tokens for authorization decisions
+### Authorization Architecture
 
+**Permission Model:**
+
+```mermaid
+graph TB
+    subgraph Roles["Roles"]
+        Owner[Owner<br/>Full Control]
+        Admin[Admin<br/>Manage Secrets & Members]
+        Member[Member<br/>Create & Edit Secrets]
+        Viewer[Viewer<br/>Read Only]
+        Auditor[Auditor<br/>View + Audit Logs]
+    end
+    
+    subgraph Resources["Resources"]
+        Project[Project]
+        Secret[Secret]
+        Member[Team Member]
+        Audit[Audit Log]
+    end
+    
+    Owner -->|All| Project
+    Owner -->|All| Secret
+    Owner -->|All| Member
+    Owner -->|All| Audit
+    
+    Admin -->|Read/Write| Project
+    Admin -->|All| Secret
+    Admin -->|Manage| Member
+    Admin -->|Read| Audit
+    
+    Member -->|Read| Project
+    Member -->|Create/Edit| Secret
+    Member -->|Read| Member
+    Member -->|None| Audit
+    
+    Viewer -->|Read| Project
+    Viewer -->|Read| Secret
+    Viewer -->|Read| Member
+    Viewer -->|None| Audit
+    
+    Auditor -->|Read| Project
+    Auditor -->|Read| Secret
+    Auditor -->|Read| Member
+    Auditor -->|Read| Audit
+```
+ --- 
 ### Encryption
 
 - **At Rest** — AES-256-GCM for secret values
 - **In Transit** — TLS 1.3 for all communications
 - **Key Management** — Encryption keys stored in Google Secret Manager
+
+
+#### Secret Encryption Flow
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant Service as Secret Service
+    participant Encrypt as Encryption Service
+    participant KeyMgr as Key Manager
+    participant DB as Database
+    
+    User->>Service: Create secret
+    Service->>KeyMgr: Get encryption key
+    KeyMgr-->>Service: Encryption key
+    Service->>Encrypt: Encrypt secret<br/>(AES-256-GCM)
+    Encrypt-->>Service: Encrypted value
+    Service->>DB: Store encrypted secret
+    DB-->>Service: Stored
+    Service-->>User: Success
+```
+
+#### Key Management
+
+- **Key Storage**: Google Secret Manager
+- **Key Rotation**: Manual or automated
+- **Key Access**: Service account with minimal permissions
+- **Key Versioning**: Support for key rotation
+
+
+## Access Control Flow
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant UI as Frontend
+    participant Service as Service
+    participant Auth as Auth Service
+    participant DB as Database
+    
+    User->>UI: Request resource
+    UI->>Service: API call + JWT
+    Service->>Auth: Validate JWT
+    Auth-->>Service: User info
+    Service->>DB: Check permissions
+    DB-->>Service: User role
+    alt Has Permission
+        Service->>Service: Process request
+        Service-->>UI: Success
+    else No Permission
+        Service-->>UI: 403 Forbidden
+    end
+```
 
 ---
 
