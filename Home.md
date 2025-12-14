@@ -1,22 +1,26 @@
 # Cloud Secrets Manager Wiki 📚
 
-This wiki now splits the original mega-page into focused documents so each topic is easier to scan, search, and version. Use the index below to jump directly to what you need.
+This wiki provides comprehensive documentation for the Cloud Secrets Manager platform, organized into focused sections for easy navigation and reference.
 
-## Documentation Index
+## Documentation Structure
 
-- [Project Overview](Project_Overview.md) — mission, value proposition, and the core problem it solves.
-- [What It Does](What_It_Does.md) — complete capability matrix plus planned work.
-- [How It Works](How_It_Works.md) — service interactions, responsibilities, and data flow.
-- [Architecture](Architecture.md) — microservice and security design fundamentals.
-- [Tech Stack](Tech_Stack.md) — languages, frameworks, tooling, and infrastructure.
-- [Key Features](Key_Features.md) — detailed breakdown of auth, secrets, audit, DevOps, and roadmap items.
-- [Workflow](Workflow.md) — authentication, create, and retrieve flows step-by-step.
-- [Getting Started](Getting_Started.md) — prerequisites, Docker Compose start, and local dev setup.
-- [Deployment](Deployment.md) — Helm/Kubernetes guidance and CI/CD expectations.
-- [Testing](Testing.md) — how to run suites plus coverage goals.
-- [Documentation](Documentation.md) — links to the rest of the docs tree and API references.
+### Core Documentation (Sequential Reading)
 
-> Looking for a single-page overview? Start with [Project Overview](Project_Overview.md) and continue through the list above, or head back to the repository [README.md](../Cloud%20Secrets%20Manager/README.md) for the condensed version.
+1. [**Overview**](01-OVERVIEW.md) — Project purpose, mission, and the core problem it solves
+2. [**Features & Workflows**](02-FEATURES-AND-WORKFLOWS.md) — Complete capability matrix and user workflows  
+3. [**Architecture**](03-ARCHITECTURE.md) — Microservice design, security principles, and system structure
+4. [**Data & Database**](04-DATA-AND-DATABASE.md) — Database schema, data models, and storage design
+5. [**Request Flows**](05-REQUEST-FLOWS.md) — Authentication, API flows, and sequence diagrams
+6. [**Infrastructure & Deployment**](06-INFRASTRUCTURE-AND-DEPLOYMENT.md) — Cloud infrastructure, Kubernetes, and deployment strategies
+7. [**Monitoring & Observability**](07-MONITORING-AND-OBSERVABILITY.md) — Metrics, logging, tracing, and alerting
+8. [**Operations & Local Development**](08-OPERATIONS-AND-LOCAL-DEVELOPMENT.md) — Local setup, development workflows, and operational procedures
 
-**Last Updated:** November 21, 2025
+### Quick Reference
+
+- [**What It Does**](What_It_Does.md) — High-level capabilities overview
+- [**Getting Started**](Getting_Started.md) — Quick setup guide for developers
+
+> **Recommended Reading Path:** For new team members, start with sections 1-3 for context, then jump to [Getting Started](Getting_Started.md) for hands-on setup. Return to sections 4-8 as needed for deeper technical details.
+
+**Last Updated:** December 14, 2024
 
