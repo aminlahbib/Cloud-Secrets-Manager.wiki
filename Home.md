@@ -17,10 +17,10 @@ This wiki provides comprehensive documentation for the Cloud Secrets Manager pla
 
 ### Quick Reference
 
-- [**What It Does**](What_It_Does.md) — High-level capabilities overview
-- [**Getting Started**](Getting_Started.md) — Quick setup guide for developers
+- [**What It Does**](What_It_Does) — High-level capabilities overview
+- [**Getting Started**](Getting_Started) — Quick setup guide for developers
 
-> **Recommended Reading Path:** For new team members, start with sections 1-3 for context, then jump to [Getting Started](Getting_Started.md) for hands-on setup. Return to sections 4-8 as needed for deeper technical details.
+> **Recommended Reading Path:** For new team members, start with sections 1-3 for context, then jump to [Getting Started](Getting_Started) for hands-on setup. Return to sections 4-8 as needed for deeper technical details.
 
 **Last Updated:** December 14, 2024
 
