@@ -6,14 +6,14 @@ This wiki provides comprehensive documentation for the Cloud Secrets Manager pla
 
 ### Core Documentation (Sequential Reading)
 
-1. [**Overview**](01-OVERVIEW.md) — Project purpose, mission, and the core problem it solves
-2. [**Features & Workflows**](02-FEATURES-AND-WORKFLOWS.md) — Complete capability matrix and user workflows  
-3. [**Architecture**](03-ARCHITECTURE.md) — Microservice design, security principles, and system structure
-4. [**Data & Database**](04-DATA-AND-DATABASE.md) — Database schema, data models, and storage design
-5. [**Request Flows**](05-REQUEST-FLOWS.md) — Authentication, API flows, and sequence diagrams
-6. [**Infrastructure & Deployment**](06-INFRASTRUCTURE-AND-DEPLOYMENT.md) — Cloud infrastructure, Kubernetes, and deployment strategies
-7. [**Monitoring & Observability**](07-MONITORING-AND-OBSERVABILITY.md) — Metrics, logging, tracing, and alerting
-8. [**Operations & Local Development**](08-OPERATIONS-AND-LOCAL-DEVELOPMENT.md) — Local setup, development workflows, and operational procedures
+1. [**Overview**](01-OVERVIEW) — Project purpose, mission, and the core problem it solves
+2. [**Features & Workflows**](02-FEATURES-AND-WORKFLOWS) — Complete capability matrix and user workflows  
+3. [**Architecture**](03-ARCHITECTURE) — Microservice design, security principles, and system structure
+4. [**Data & Database**](04-DATA-AND-DATABASE) — Database schema, data models, and storage design
+5. [**Request Flows**](05-REQUEST-FLOWS) — Authentication, API flows, and sequence diagrams
+6. [**Infrastructure & Deployment**](06-INFRASTRUCTURE-AND-DEPLOYMENT) — Cloud infrastructure, Kubernetes, and deployment strategies
+7. [**Monitoring & Observability**](07-MONITORING-AND-OBSERVABILITY) — Metrics, logging, tracing, and alerting
+8. [**Operations & Local Development**](08-OPERATIONS-AND-LOCAL-DEVELOPMENT) — Local setup, development workflows, and operational procedures
 
 ### Quick Reference
 
